@@ -37,6 +37,7 @@ create table puntos_entrega (
   pedido_id uuid not null references pedidos(id) on delete cascade,
   direccion text not null,
   cantidad integer not null check (cantidad > 0),
+  dia date not null check (dia in ('2027-04-22','2027-04-23')),
   franja text not null
 );
 

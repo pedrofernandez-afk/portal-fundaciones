@@ -1,8 +1,8 @@
 'use client';
 import { useState } from 'react';
-import { MIN_POR_PUNTO, FRANJAS, eur } from '@/lib/config';
+import { MIN_POR_PUNTO, FRANJAS, DIAS, eur } from '@/lib/config';
 
-const nuevo = () => ({ direccion: '', cantidad: 20, franja: FRANJAS[1] });
+const nuevo = () => ({ direccion: '', cantidad: 20, dia: DIAS[1][0], franja: FRANJAS[1] });
 
 export default function Formulario({ slug, fundacion, precio, donacion }) {
   const [emp, setEmp] = useState({ empresa: '', cif: '', contacto: '', email: '', telefono: '', nombre_publico: '' });
@@ -54,7 +54,8 @@ export default function Formulario({ slug, fundacion, precio, donacion }) {
               <input id={`d${i}`} required value={p.direccion} onChange={(e) => setP(i, 'direccion', e.target.value)} placeholder="Calle, número, ciudad" />
               <div className="row2">
                 <div><label htmlFor={`q${i}`}>Rosas</label><input id={`q${i}`} type="number" min={MIN_POR_PUNTO} required value={p.cantidad} onChange={(e) => setP(i, 'cantidad', e.target.value)} /></div>
-                <div><label htmlFor={`h${i}`}>Franja horaria</label><select id={`h${i}`} value={p.franja} onChange={(e) => setP(i, 'franja', e.target.value)}>{FRANJAS.map((h) => <option key={h}>{h}</option>)}</select></div>
+                <div><label htmlFor={`dia${i}`}>Día de entrega</label><select id={`dia${i}`} value={p.dia} onChange={(e) => setP(i, 'dia', e.target.value)}>{DIAS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></div>
+                <div><label htmlFor={`h${i}`}>Franja horaria (2 h)</label><select id={`h${i}`} value={p.franja} onChange={(e) => setP(i, 'franja', e.target.value)}>{FRANJAS.map((h) => <option key={h}>{h}</option>)}</select></div>
               </div>
             </div>
           ))}
@@ -63,7 +64,7 @@ export default function Formulario({ slug, fundacion, precio, donacion }) {
       </div>
       <aside className="box soft sum">
         <h3>Tu pedido solidario</h3>
-        {puntos.map((p, i) => <div className="l" key={i}><span>Dirección {i + 1} · {+p.cantidad || 0} rosas</span><span>{eur((+p.cantidad || 0) * precio)}</span></div>)}
+        {puntos.map((p, i) => <div className="l" key={i}><span>Dirección {i + 1} · {+p.cantidad || 0} rosas · {p.dia.slice(8)} abr</span><span>{eur((+p.cantidad || 0) * precio)}</span></div>)}
         <div className="l tot"><span>Total</span><span>{eur(rosas * precio)}</span></div>
         <p className="gift">Con tus {rosas} rosas, <b>{eur(rosas * donacion)} van a {fundacion}</b> ({eur(donacion)} por rosa).</p>
         {err && <p className="warn">{err}</p>}

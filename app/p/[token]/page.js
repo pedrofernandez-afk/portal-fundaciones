@@ -19,7 +19,7 @@ export default async function Panel({ params }) {
   const nombre = (p) => p.nombre_publico || p.empresa;
   const mx = Math.max(1, ...pag.map((p) => p.rosas));
   const enlace = `${process.env.SITE_URL}/f/${f.slug}`;
-  const mensaje = `Hola,\n\nEste Sant Jordi, ${f.nombre} se une a Rosas Solidarias. Si tu empresa quiere regalar rosas a su equipo o a sus clientes, puede encargarlas aquí; por cada rosa, ${eur(f.donacion_cents_por_rosa)} vienen a nuestra fundación:\n\n${enlace}\n\nPodéis pedir para varias oficinas a la vez y pagar en un solo paso. Las entregamos el 23 de abril.\n\n¡Gracias por sumaros!`;
+  const mensaje = `Hola,\n\nEste Sant Jordi, ${f.nombre} se une a Rosas Solidarias. Si tu empresa quiere regalar rosas a su equipo o a sus clientes, puede encargarlas aquí; por cada rosa, ${eur(f.donacion_cents_por_rosa)} vienen a nuestra fundación:\n\n${enlace}\n\nPodéis pedir para varias oficinas a la vez y pagar en un solo paso. Las entregamos el 22 o el 23 de abril, como prefiráis.\n\n¡Gracias por sumaros!`;
   return (
     <>
       <Hero fundacion={f.nombre} titulo={`${eur(sum(pag, 'donacion_cents'))} recaudados gracias a vuestras empresas`}
