@@ -4,14 +4,14 @@ import { TIPOS } from '@/lib/config';
 
 export async function POST(req) {
   const body = await req.json().catch(() => null);
-  const { data: fund } = await db.from('fundaciones').select('id, nombre, slug').eq('slug', String(body?.slug || '')).eq('activa', true).maybeSingle();
+  const { data: fund } = await db.from('fundaciones').select('id, nombre, slug, donacion_cents_por_rosa').eq('slug', String(body?.slug || '')).eq('activa', true).maybeSingle();
   if (!fund) return Response.json({ error: 'Enlace de fundación no válido.' }, { status: 404 });
 
   const v = validarPedido(body);
   if (v.error) return Response.json({ error: v.error }, { status: 400 });
 
   const { data: pedido, error } = await db.from('pedidos')
-    .insert({ fundacion_id: fund.id, ...v.empresa, total_cents: v.total_cents, rosas: v.rosas })
+    .insert({ fundacion_id: fund.id, ...v.empresa, total_cents: v.total_cents, rosas: v.rosas, donacion_cents: v.rosas * fund.donacion_cents_por_rosa })
     .select('id').single();
   if (error) return Response.json({ error: 'No se pudo guardar el pedido.' }, { status: 500 });
   await db.from('puntos_entrega').insert(v.puntos.map((p) => ({ ...p, pedido_id: pedido.id })));

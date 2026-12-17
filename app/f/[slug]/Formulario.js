@@ -4,7 +4,7 @@ import { TIPOS, MIN_POR_PUNTO, FRANJAS, CANALES, eur } from '@/lib/config';
 
 const nuevo = () => ({ direccion: '', cantidad: 20, tipo: 'desmontada', franja: FRANJAS[1] });
 
-export default function Formulario({ slug }) {
+export default function Formulario({ slug, fundacion, donacion = 0 }) {
   const [emp, setEmp] = useState({ empresa: '', cif: '', contacto: '', email: '', telefono: '', canal: CANALES[0] });
   const [puntos, setPuntos] = useState([nuevo()]);
   const [err, setErr] = useState('');
@@ -69,6 +69,7 @@ export default function Formulario({ slug }) {
         {puntos.map((p, i) => <div key={i}><span>Punto {i + 1} · {+p.cantidad || 0} {TIPOS[p.tipo].nombre.toLowerCase()}s</span><span>{eur((+p.cantidad || 0) * TIPOS[p.tipo].cents)}</span></div>)}
         <div><span>Total rosas</span><span>{rosas}</span></div>
         <div style={{ fontSize: 22, fontWeight: 600, border: 0 }}><span>Total</span><span>{eur(total)}</span></div>
+        {donacion > 0 && <p className="gift">Con tus {rosas} rosas, <b>{eur(rosas * donacion)}</b> van a {fundacion}.</p>}
         <p className="note">IVA incluido.</p>
         {err && <p className="warn">{err}</p>}
         <button type="submit" disabled={enviando} style={{ width: '100%' }}>{enviando ? 'Abriendo pago…' : 'Continuar al pago'}</button>

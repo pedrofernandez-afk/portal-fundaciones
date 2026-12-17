@@ -16,6 +16,7 @@ button:disabled{opacity:.6}
 button.ghost{background:transparent;color:var(--rose);border:1px solid var(--rose)}
 .pt{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:#fff}
 .sum div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.gift{background:#fff;border-radius:12px;padding:10px 12px}
 .warn{color:var(--rose);font-weight:600}.note{font-size:13px;color:var(--mute)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0 24px}
 .kpi{border-top:4px solid var(--rose);padding-top:8px}.kpi b{display:block;font-size:32px}

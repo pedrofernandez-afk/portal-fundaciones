@@ -5,6 +5,8 @@ create table fundaciones (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,              -- enlace de pedido: /f/<slug>
   nombre text not null,
+  donacion_cents_por_rosa integer not null default 0 check (donacion_cents_por_rosa >= 0), -- € por rosa que van a la fundación (se muestra a la empresa)
+  objetivo_rosas integer,
   panel_token text unique not null default encode(gen_random_bytes(16), 'hex'), -- enlace del panel: /p/<token>
   activa boolean not null default true,
   created_at timestamptz not null default now()
@@ -20,6 +22,7 @@ create table pedidos (
   telefono text,
   canal text,
   total_cents integer not null,
+  donacion_cents integer not null default 0, -- congelado al crear el pedido
   rosas integer not null,
   estado text not null default 'pendiente' check (estado in ('pendiente','pagado','cancelado')),
   stripe_session_id text unique,
@@ -42,3 +45,4 @@ alter table pedidos enable row level security;
 alter table puntos_entrega enable row level security;
 
 -- Ejemplo: insert into fundaciones (slug, nombre) values ('exemple', 'Fundació Exemple');
+-- con donación: insert into fundaciones (slug, nombre, donacion_cents_por_rosa, objetivo_rosas) values ('exemple', 'Fundació Exemple', 10, 3000);
