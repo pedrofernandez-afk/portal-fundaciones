@@ -1,8 +1,8 @@
 'use client';
 import { useState } from 'react';
-import { TIPOS, MIN_POR_PUNTO, FRANJAS, eur } from '@/lib/config';
+import { MIN_POR_PUNTO, FRANJAS, eur } from '@/lib/config';
 
-const nuevo = () => ({ direccion: '', cantidad: 20, tipo: 'desmontada', franja: FRANJAS[1] });
+const nuevo = () => ({ direccion: '', cantidad: 20, franja: FRANJAS[1] });
 
 export default function Formulario({ slug, fundacion, precio, donacion }) {
   const [emp, setEmp] = useState({ empresa: '', cif: '', contacto: '', email: '', telefono: '', nombre_publico: '' });
@@ -54,7 +54,6 @@ export default function Formulario({ slug, fundacion, precio, donacion }) {
               <input id={`d${i}`} required value={p.direccion} onChange={(e) => setP(i, 'direccion', e.target.value)} placeholder="Calle, número, ciudad" />
               <div className="row2">
                 <div><label htmlFor={`q${i}`}>Rosas</label><input id={`q${i}`} type="number" min={MIN_POR_PUNTO} required value={p.cantidad} onChange={(e) => setP(i, 'cantidad', e.target.value)} /></div>
-                <div><label htmlFor={`t${i}`}>Tipo</label><select id={`t${i}`} value={p.tipo} onChange={(e) => setP(i, 'tipo', e.target.value)}>{Object.entries(TIPOS).map(([k, v]) => <option key={k} value={k}>{v.nombre}</option>)}</select></div>
                 <div><label htmlFor={`h${i}`}>Franja horaria</label><select id={`h${i}`} value={p.franja} onChange={(e) => setP(i, 'franja', e.target.value)}>{FRANJAS.map((h) => <option key={h}>{h}</option>)}</select></div>
               </div>
             </div>
@@ -69,7 +68,7 @@ export default function Formulario({ slug, fundacion, precio, donacion }) {
         <p className="gift">Con tus {rosas} rosas, <b>{eur(rosas * donacion)} van a {fundacion}</b> ({eur(donacion)} por rosa).</p>
         {err && <p className="warn">{err}</p>}
         <button type="submit" disabled={enviando} style={{ width: '100%' }}>{enviando ? 'Abriendo pago…' : 'Continuar al pago'}</button>
-        <p className="note">{eur(precio)} por rosa, IVA incluido.</p>
+        <p className="note">Rosas montadas. {eur(precio)} por rosa, IVA incluido.</p>
       </aside>
     </form>
   );

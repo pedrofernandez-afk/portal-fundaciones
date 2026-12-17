@@ -1,5 +1,5 @@
 import { db } from '@/lib/server';
-import { eur, TIPOS } from '@/lib/config';
+import { eur } from '@/lib/config';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { robots: { index: false } };
@@ -8,7 +8,7 @@ export const metadata = { robots: { index: false } };
 export default async function Admin() {
   const { data: fs = [] } = await db.from('fundaciones').select('id, nombre, slug, panel_token, precio_cents, donacion_cents_por_rosa');
   const { data: ps = [] } = await db.from('pedidos')
-    .select('id, empresa, fundacion_id, rosas, total_cents, donacion_cents, estado, puntos_entrega(direccion, cantidad, tipo, franja)')
+    .select('id, empresa, fundacion_id, rosas, total_cents, donacion_cents, estado, puntos_entrega(direccion, cantidad, franja)')
     .neq('estado', 'cancelado');
   const pag = ps.filter((p) => p.estado === 'pagado');
   const nombre = Object.fromEntries(fs.map((f) => [f.id, f.nombre]));
@@ -33,8 +33,8 @@ export default async function Admin() {
             <td>{eur(pag.filter((p) => p.fundacion_id === f.id).reduce((a, p) => a + p.donacion_cents, 0))}</td>
             <td>/f/{f.slug}</td><td>/p/{f.panel_token}</td></tr>))}</tbody></table></div>
       <div className="box scroll"><h3>Hoja de reparto (solo pedidos pagados)</h3>
-        <table><thead><tr><th>Franja</th><th>Dirección</th><th>Empresa</th><th>Fundación</th><th>Rosas</th><th>Tipo</th></tr></thead>
-          <tbody>{paradas.map((r, i) => (<tr key={i}><td>{r.franja}</td><td>{r.direccion}</td><td>{r.empresa}</td><td>{r.fund}</td><td>{r.cantidad}</td><td>{TIPOS[r.tipo]?.nombre}</td></tr>))}</tbody></table></div>
+        <table><thead><tr><th>Franja</th><th>Dirección</th><th>Empresa</th><th>Fundación</th><th>Rosas</th></tr></thead>
+          <tbody>{paradas.map((r, i) => (<tr key={i}><td>{r.franja}</td><td>{r.direccion}</td><td>{r.empresa}</td><td>{r.fund}</td><td>{r.cantidad}</td></tr>))}</tbody></table></div>
     </main>
   );
 }

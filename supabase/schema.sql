@@ -37,7 +37,6 @@ create table puntos_entrega (
   pedido_id uuid not null references pedidos(id) on delete cascade,
   direccion text not null,
   cantidad integer not null check (cantidad > 0),
-  tipo text not null check (tipo in ('desmontada','montada')),
   franja text not null
 );
 
