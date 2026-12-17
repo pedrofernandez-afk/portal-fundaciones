@@ -4,10 +4,10 @@ import { TIPOS } from '@/lib/config';
 
 export async function POST(req) {
   const body = await req.json().catch(() => null);
-  const { data: fund } = await db.from('fundaciones').select('id, nombre, slug, donacion_cents_por_rosa').eq('slug', String(body?.slug || '')).eq('activa', true).maybeSingle();
+  const { data: fund } = await db.from('fundaciones').select('id, nombre, slug, precio_cents, donacion_cents_por_rosa').eq('slug', String(body?.slug || '')).eq('activa', true).maybeSingle();
   if (!fund) return Response.json({ error: 'Enlace de fundación no válido.' }, { status: 404 });
 
-  const v = validarPedido(body);
+  const v = validarPedido(body, fund.precio_cents);
   if (v.error) return Response.json({ error: v.error }, { status: 400 });
 
   const { data: pedido, error } = await db.from('pedidos')
@@ -27,7 +27,7 @@ export async function POST(req) {
     metadata: { pedido_id: pedido.id, fundacion: fund.slug },
     line_items: Object.entries(porTipo).map(([tipo, q]) => ({
       quantity: q,
-      price_data: { currency: 'eur', unit_amount: TIPOS[tipo].cents, product_data: { name: `Rosa Sant Jordi · ${TIPOS[tipo].nombre}` } },
+      price_data: { currency: 'eur', unit_amount: fund.precio_cents, product_data: { name: `Rosa solidaria Sant Jordi · ${TIPOS[tipo].nombre}`, description: `${(fund.donacion_cents_por_rosa / 100).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' })} por rosa para ${fund.nombre}` } },
     })),
     // Métodos de pago (tarjeta, Bizum, SEPA) se activan en el panel de Stripe.
     success_url: `${site}/gracias?pedido=${pedido.id}`,

@@ -1,11 +1,16 @@
+import { Young_Serif, Figtree } from 'next/font/google';
 import './globals.css';
-export const metadata = { title: 'Pètals Solidaris · Pedidos Sant Jordi' };
+
+const serif = Young_Serif({ weight: '400', subsets: ['latin'], variable: '--serif' });
+const sans = Figtree({ subsets: ['latin'], variable: '--sans' });
+
+export const metadata = { title: 'Rosas Solidarias · Sant Jordi' };
 export default function Layout({ children }) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${serif.variable} ${sans.variable}`}>
       <body>
-        <header><div className="wrap"><b>Pètals Solidaris</b> · Sant Jordi 2027</div></header>
-        <main className="wrap">{children}</main>
+        <div className="brand"><div className="wrap"><b>Rosas Solidarias · Sant Jordi 2027</b></div></div>
+        {children}
       </body>
     </html>
   );

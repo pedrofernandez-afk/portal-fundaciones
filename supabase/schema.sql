@@ -5,7 +5,8 @@ create table fundaciones (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,              -- enlace de pedido: /f/<slug>
   nombre text not null,
-  donacion_cents_por_rosa integer not null default 0 check (donacion_cents_por_rosa >= 0), -- € por rosa que van a la fundación (se muestra a la empresa)
+  precio_cents integer not null default 500 check (precio_cents > 0),            -- lo que paga la empresa por rosa (IVA incl.)
+  donacion_cents_por_rosa integer not null default 250 check (donacion_cents_por_rosa >= 0 and donacion_cents_por_rosa < precio_cents), -- lo que recauda la fundación por rosa
   objetivo_rosas integer,
   panel_token text unique not null default encode(gen_random_bytes(16), 'hex'), -- enlace del panel: /p/<token>
   activa boolean not null default true,
@@ -21,6 +22,7 @@ create table pedidos (
   email text not null,
   telefono text,
   canal text,
+  nombre_publico text, -- cómo aparece la empresa en el panel de la fundación
   total_cents integer not null,
   donacion_cents integer not null default 0, -- congelado al crear el pedido
   rosas integer not null,
@@ -45,4 +47,4 @@ alter table pedidos enable row level security;
 alter table puntos_entrega enable row level security;
 
 -- Ejemplo: insert into fundaciones (slug, nombre) values ('exemple', 'Fundació Exemple');
--- con donación: insert into fundaciones (slug, nombre, donacion_cents_por_rosa, objetivo_rosas) values ('exemple', 'Fundació Exemple', 10, 3000);
+-- con precios propios: insert into fundaciones (slug, nombre, precio_cents, donacion_cents_por_rosa, objetivo_rosas) values ('exemple', 'Fundació Exemple', 500, 250, 3000);
